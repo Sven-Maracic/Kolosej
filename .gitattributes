@@ -1,0 +1,101 @@
+# ---------------------------------------------------------------------------
+# Kolosej — Git LFS i normalizacija
+#
+# Pravilo: u LFS ide SAMO binarni sadržaj koji git ne može spojiti ni smisleno
+# usporediti i koji je velik (modeli, teksture, zvukovi, fontovi, generirani
+# meshovi). Tekstualni Unity YAML (scene, prefabovi, materijali, .asset
+# ScriptableObjecti, animacije, .meta) NAMJERNO ostaje izvan LFS-a:
+# mora ostati čitljiv u diffu i spojiv Unityjevim SmartMergeom.
+#
+# Ovaj je file commitan PRIJE ijednog asseta (MDD R1.12).
+# ---------------------------------------------------------------------------
+
+# Unity YAML spaja se UnityYAMLMerge alatom, ne standardnim mergeom
+*.unity         merge=unityyamlmerge eol=lf
+*.prefab        merge=unityyamlmerge eol=lf
+*.asset         merge=unityyamlmerge eol=lf
+*.mat           merge=unityyamlmerge eol=lf
+*.anim          merge=unityyamlmerge eol=lf
+*.controller    merge=unityyamlmerge eol=lf
+*.overrideController merge=unityyamlmerge eol=lf
+*.physicMaterial merge=unityyamlmerge eol=lf
+*.meta          merge=unityyamlmerge eol=lf
+
+# Izvorni kod i tekst
+*.cs            text diff=csharp eol=lf
+*.md            text eol=lf
+*.json          text eol=lf
+*.asmdef        text eol=lf
+*.shader        text eol=lf
+*.hlsl          text eol=lf
+*.cginc         text eol=lf
+*.csv           text eol=lf
+*.txt           text eol=lf
+*.inputactions  text eol=lf
+
+# --- 3D modeli i animacije (binarno) ------------------------------------
+*.fbx    filter=lfs diff=lfs merge=lfs -text
+*.FBX    filter=lfs diff=lfs merge=lfs -text
+*.obj    filter=lfs diff=lfs merge=lfs -text
+*.blend  filter=lfs diff=lfs merge=lfs -text
+*.dae    filter=lfs diff=lfs merge=lfs -text
+*.3ds    filter=lfs diff=lfs merge=lfs -text
+*.c4d    filter=lfs diff=lfs merge=lfs -text
+*.max    filter=lfs diff=lfs merge=lfs -text
+*.ma     filter=lfs diff=lfs merge=lfs -text
+*.mb     filter=lfs diff=lfs merge=lfs -text
+
+# --- Teksture i slike ----------------------------------------------------
+*.png    filter=lfs diff=lfs merge=lfs -text
+*.PNG    filter=lfs diff=lfs merge=lfs -text
+*.jpg    filter=lfs diff=lfs merge=lfs -text
+*.jpeg   filter=lfs diff=lfs merge=lfs -text
+*.tga    filter=lfs diff=lfs merge=lfs -text
+*.TGA    filter=lfs diff=lfs merge=lfs -text
+*.tif    filter=lfs diff=lfs merge=lfs -text
+*.tiff   filter=lfs diff=lfs merge=lfs -text
+*.psd    filter=lfs diff=lfs merge=lfs -text
+*.exr    filter=lfs diff=lfs merge=lfs -text
+*.hdr    filter=lfs diff=lfs merge=lfs -text
+*.bmp    filter=lfs diff=lfs merge=lfs -text
+*.gif    filter=lfs diff=lfs merge=lfs -text
+*.cubemap filter=lfs diff=lfs merge=lfs -text
+
+# --- Zvuk i glazba -------------------------------------------------------
+*.wav    filter=lfs diff=lfs merge=lfs -text
+*.WAV    filter=lfs diff=lfs merge=lfs -text
+*.mp3    filter=lfs diff=lfs merge=lfs -text
+*.ogg    filter=lfs diff=lfs merge=lfs -text
+*.aif    filter=lfs diff=lfs merge=lfs -text
+*.aiff   filter=lfs diff=lfs merge=lfs -text
+*.flac   filter=lfs diff=lfs merge=lfs -text
+
+# --- Video ---------------------------------------------------------------
+*.mp4    filter=lfs diff=lfs merge=lfs -text
+*.mov    filter=lfs diff=lfs merge=lfs -text
+*.webm   filter=lfs diff=lfs merge=lfs -text
+
+# --- Fontovi -------------------------------------------------------------
+*.ttf    filter=lfs diff=lfs merge=lfs -text
+*.otf    filter=lfs diff=lfs merge=lfs -text
+
+# --- Binarne biblioteke --------------------------------------------------
+*.dll    filter=lfs diff=lfs merge=lfs -text
+*.so     filter=lfs diff=lfs merge=lfs -text
+*.dylib  filter=lfs diff=lfs merge=lfs -text
+*.a      filter=lfs diff=lfs merge=lfs -text
+*.bytes  filter=lfs diff=lfs merge=lfs -text
+*.db     filter=lfs diff=lfs merge=lfs -text
+*.pdf    filter=lfs diff=lfs merge=lfs -text
+
+# --- Generirani meshovi (.asset, binarni; MDD Z0.1) ----------------------
+# Sidekick generira mesh po liku kao .asset od 5–23 MB. Taj je .asset binaran
+# i ide u LFS; ostali .asset (ScriptableObjecti s podacima) ostaju tekst.
+*_Mesh.asset       filter=lfs diff=lfs merge=lfs -text
+**/Meshes/*.asset  filter=lfs diff=lfs merge=lfs -text
+
+# --- TextMesh Pro SDF atlasi (ugrađena tekstura u .asset) ----------------
+# Pattern ne smije sadržavati razmak, ali putanja smije: "*SDF.asset" hvata i
+# "Fonts & Materials/LiberationSans SDF.asset".
+*SDF.asset       filter=lfs diff=lfs merge=lfs -text
+*SDF*.asset      filter=lfs diff=lfs merge=lfs -text

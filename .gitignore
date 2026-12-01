@@ -1,0 +1,65 @@
+# ---------------------------------------------------------------------------
+# Unity 6 (6000.3.x) — .gitignore
+# Prati se samo izvor: Assets/, Packages/, ProjectSettings/.
+# Sve ostalo Unity regenerira iz izvora pri otvaranju projekta.
+# ---------------------------------------------------------------------------
+
+# Generirane mape Unityja
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# Asset Store i paketi koji se preuzimaju
+/[Aa]ssets/AssetStoreTools*
+/[Aa]ssets/Plugins/Editor/JetBrains*
+
+# Projektne datoteke IDE-a (regeneriraju se)
+.vs/
+.idea/
+.vscode/
+*.csproj
+*.unityproj
+*.sln
+*.slnx
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Rider / Visual Studio cache
+ExportedObj/
+.consulo/
+*.apk
+*.aab
+*.unitypackage
+*.app
+
+# Crash reports
+sysinfo.txt
+crashlytics-build.properties
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------------------------------------------------------------------------
+# Build igre NE ide u repozitorij (R1.14: build se isporučuje zasebno).
+# Mjerenja i snimke profilera koje su dio dokumentacije SU praćene
+# (Dokumentacija/Mjerenja, Dokumentacija/Snimke).
+# ---------------------------------------------------------------------------
+/Build/
+/Builds/
