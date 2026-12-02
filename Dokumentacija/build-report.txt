@@ -1,0 +1,8 @@
+result=Succeeded
+errors=0
+warnings=7
+sizeBytes=601062334
+time=00:03:05.4544812
+output=C:/Users/svenm/Downloads/Kolosej/Output/Build/Kolosej.exe
+unity=6000.3.25f1
+scenes=Assets/Scenes/MainMenu.unity | Assets/Scenes/Arena.unity | Assets/Scenes/SampleScene.unity

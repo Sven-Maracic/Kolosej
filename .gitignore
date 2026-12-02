@@ -56,6 +56,9 @@ crashlytics-build.properties
 Thumbs.db
 desktop.ini
 
+# Word ostavlja privremenu datoteku dok je dokument otvoren (~$MINI_TDD.docx)
+~$*
+
 # ---------------------------------------------------------------------------
 # Build igre NE ide u repozitorij (R1.14: build se isporučuje zasebno).
 # Mjerenja i snimke profilera koje su dio dokumentacije SU praćene

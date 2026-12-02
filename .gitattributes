@@ -86,7 +86,12 @@
 *.a      filter=lfs diff=lfs merge=lfs -text
 *.bytes  filter=lfs diff=lfs merge=lfs -text
 *.db     filter=lfs diff=lfs merge=lfs -text
+
+# --- Dokumenti u binarnom formatu ----------------------------------------
+# Git ih ne može spojiti ni prikazati u diffu, pa idu u LFS kao i ostali
+# binarni sadržaj. Izvor dokumentacije ostaje Markdown (.md) i on se diffa.
 *.pdf    filter=lfs diff=lfs merge=lfs -text
+*.docx   filter=lfs diff=lfs merge=lfs -text
 
 # --- Generirani meshovi (.asset, binarni; MDD Z0.1) ----------------------
 # Sidekick generira mesh po liku kao .asset od 5–23 MB. Taj je .asset binaran
