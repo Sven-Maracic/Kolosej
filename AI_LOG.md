@@ -130,6 +130,14 @@ zadataka, prijedlog slojeva i popis obrazaca s alternativama.
 - Odluka da se „prije” mjerenje za R1.11 ponovi na commitu prije koraka R9, a
   ne preuzme iz M0, donesena je zato što je baseline mjeren uz otvoren Unity
   Editor, što Prilog A ne dopušta.
+- Prvi je nacrt bio dug oko devet kartica. **Skraćen je na opseg koji Z1.1
+  traži (1–2 stranice)**: zadržani su svi dijelovi koji se boduju (ciljna
+  struktura, obrasci s alternativama, R1.5/R1.6, plan mjerenja, rizici), a
+  izbačeni su opisi koji ponavljaju `BASELINE.md`. Duga radna verzija nije u
+  repozitoriju; čuva se izvan njega kao bilješka za M2.
+- `MINI_TDD.docx` je **isti tekst u Word formatu**, složen istom skriptom preko
+  Word COM-a kao i `BASELINE.docx`. Sadržaj nije mijenjan pri pretvorbi; `.md`
+  ostaje izvor koji se diffa u gitu.
 
 ---
 
